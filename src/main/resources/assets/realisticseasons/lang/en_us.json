@@ -1,0 +1,18 @@
+{
+  "block.realisticseasons.fallen_leaves": "Fallen Leaves",
+  "message.realisticseasons.freezing": "You are freezing! Find shelter or a fire.",
+  "command.realisticseasons.current": "Current season: %s",
+  "command.realisticseasons.info": "%s, day %s of %s. Days until change: %s. Temperature: %s°C. Next: %s",
+  "season.realisticseasons.spring": "🌸 Spring",
+  "message.realisticseasons.started.spring": "Spring has begun",
+  "command.realisticseasons.effects.spring": "Frequent rain, melting snow, flowers, faster crops.",
+  "season.realisticseasons.summer": "☀ Summer",
+  "message.realisticseasons.started.summer": "Summer has begun",
+  "command.realisticseasons.effects.summer": "Sunshine, strong storms, longer days, faster crops.",
+  "season.realisticseasons.autumn": "🍂 Autumn",
+  "message.realisticseasons.started.autumn": "Autumn has begun",
+  "command.realisticseasons.effects.autumn": "Frequent rain, colourful trees, falling leaves.",
+  "season.realisticseasons.winter": "❄ Winter",
+  "message.realisticseasons.started.winter": "Winter has come",
+  "command.realisticseasons.effects.winter": "Snow, ice, blizzards, no crop growth."
+}

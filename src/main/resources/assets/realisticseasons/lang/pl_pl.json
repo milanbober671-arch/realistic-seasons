@@ -1,0 +1,18 @@
+{
+  "block.realisticseasons.fallen_leaves": "Opadłe liście",
+  "message.realisticseasons.freezing": "Zamarzasz! Znajdź schronienie lub ogień.",
+  "command.realisticseasons.current": "Aktualna pora roku: %s",
+  "command.realisticseasons.info": "%s, dzień %s z %s. Do zmiany: %s dni. Temperatura: %s°C. Następna: %s",
+  "season.realisticseasons.spring": "🌸 Wiosna",
+  "message.realisticseasons.started.spring": "Rozpoczęła się wiosna",
+  "command.realisticseasons.effects.spring": "Częsty deszcz, topniejący śnieg, kwiaty, szybsze plony.",
+  "season.realisticseasons.summer": "☀ Lato",
+  "message.realisticseasons.started.summer": "Rozpoczęło się lato",
+  "command.realisticseasons.effects.summer": "Słońce, silne burze, dłuższe dni, szybsze plony.",
+  "season.realisticseasons.autumn": "🍂 Jesień",
+  "message.realisticseasons.started.autumn": "Rozpoczęła się jesień",
+  "command.realisticseasons.effects.autumn": "Częsty deszcz, kolorowe drzewa, opadające liście.",
+  "season.realisticseasons.winter": "❄ Zima",
+  "message.realisticseasons.started.winter": "Nadeszła zima",
+  "command.realisticseasons.effects.winter": "Śnieg, lód, zamiecie, plony nie rosną."
+}

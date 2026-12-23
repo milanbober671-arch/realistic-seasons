@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "realisticseasons",
+  "version": "${version}",
+  "name": "Realistic Seasons",
+  "description": "Four seasons: weather, snow, ice, autumn leaves, crops and colours.",
+  "license": "MIT",
+  "icon": "assets/realisticseasons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.realisticseasons.RealisticSeasons"],
+    "client": ["com.realisticseasons.client.RealisticSeasonsClient"]
+  },
+  "mixins": ["realisticseasons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
