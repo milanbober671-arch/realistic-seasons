@@ -1,7 +1,7 @@
 # Realistic Seasons (Fabric, Minecraft 1.21.11)
 
-**Stan: wersja 1.0.0 nie została jeszcze skompilowana ani przetestowana w grze.** Przy pierwszym budowaniu
-mogą pojawić się błędy.
+**Stan: wersja 1.0.0 kompiluje się (GitHub Actions), ale nie została jeszcze przetestowana w grze.**
+Plik .jar: zakładka **Actions** -> ostatnie udane **Build mod** -> artefakt **realistic-seasons-jar**.
 
 ## Pory roku
 Każda trwa 7 dni Minecrafta, cykl 28 dni. Nowy świat zaczyna od wiosny. Pora jest zapisywana w świecie.
