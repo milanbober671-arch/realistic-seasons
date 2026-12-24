@@ -1,10 +1,10 @@
 # Realistic Seasons (Fabric, Minecraft 1.21.11)
 
-**Stan: wersja 1.0.0 kompiluje się (GitHub Actions), ale nie została jeszcze przetestowana w grze.**
-Plik .jar: zakładka **Actions** -> ostatnie udane **Build mod** -> artefakt **realistic-seasons-jar**.
+**Stan: wersja 1.1.0.** GitHub Actions kompiluje mod i uruchamia go w grze (automatyczny test HUD, komendy i ponownego wejścia do świata).
+Reszta mechanik nie była sprawdzana ręcznie. Gotowy plik .jar: folder [`dist/`](dist/). Zrzuty ekranu: [`docs/screenshots/`](docs/screenshots/).
 
 ## Pory roku
-Każda trwa 7 dni Minecrafta, cykl 28 dni. Nowy świat zaczyna od wiosny. Pora jest zapisywana w świecie.
+Każda trwa domyślnie 7 dni Minecrafta (`seasonDays`, 1-1000). Nowy świat zaczyna od wiosny. Pora jest zapisywana w świecie.
 
 | Pora | Co się dzieje |
 |---|---|
@@ -13,7 +13,16 @@ Każda trwa 7 dni Minecrafta, cykl 28 dni. Nowy świat zaczyna od wiosny. Pora j
 | Jesień | częsty deszcz, kolorowe liście, opadłe liście (1-4 warstwy) przesuwane przez wiatr |
 | Zima | śnieg w nierównych zaspach (do 8 warstw), lód, zamiecie, brak wzrostu plonów i działania mączki kostnej |
 
+## HUD
+Pora roku, dzień, następna pora, czas do zmiany (w grze i rzeczywisty), temperatura, pogoda i pasek postępu.
+
+- `H` - pokaż / ukryj
+- `J` - ustawienia: przeciąganie myszą, skala 50-200%, animacje
+- Ustawienia zapisują się w `config/realisticseasons-hud.properties`
+- Serwer wysyła dane co sekundę. Czas rzeczywisty zakłada 20 TPS i brak spania.
+
 ## Komendy
+- `/seasons` działa tak samo jak `/season`
 - `/season` - aktualna pora
 - `/season info` - dzień, temperatura, następna pora
 - `/season set spring|summer|autumn|winter`
@@ -26,7 +35,8 @@ Zima + burza. Po 10 s bez schronienia tracisz pół serca co 3 s. Chronią: dach
 ciepłe światło (np. pochodnia, ognisko) w pobliżu albo pełna skórzana zbroja.
 
 ## Konfiguracja
-`config/realisticseasons.properties` - każdą funkcję można wyłączyć (`false`).
+`config/realisticseasons.properties` - każdą funkcję można wyłączyć (`false`), `seasonDays` ustawia długość pory roku.
+Po zmianie zrestartuj grę lub serwer. Serwer i gracze muszą mieć tę samą wersję moda.
 
 ## Uproszczenia i ograniczenia
 - Efekt upału to delikatne smużki i ciepły filtr, nie prawdziwe falowanie obrazu (wymagałoby shadera).

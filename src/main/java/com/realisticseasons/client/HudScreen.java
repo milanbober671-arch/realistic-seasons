@@ -19,7 +19,7 @@ final class HudScreen extends Screen {
     @Override
     protected void init() {
         int x = width / 2 - 75;
-        int y = height / 2 - 46;
+        int y = height / 2 - 16;
         addRenderableWidget(Button.builder(toggle("enabled", HudSettings.enabled), b -> {
             HudSettings.enabled = !HudSettings.enabled;
             b.setMessage(toggle("enabled", HudSettings.enabled));
@@ -44,11 +44,11 @@ final class HudScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         super.render(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, title, width / 2, height / 2 - 74, 0xFFFFFFFF);
+        graphics.drawCenteredString(font, title, width / 2, height / 2 - 44, 0xFFFFFFFF);
         graphics.drawCenteredString(font, Component.translatable("screen.realisticseasons.drag"),
-                width / 2, height / 2 - 62, 0xFFAAAAAA);
+                width / 2, height / 2 - 32, 0xFFAAAAAA);
         graphics.drawCenteredString(font, Component.translatable("screen.realisticseasons.scale",
-                Math.round(HudSettings.scale * 100)), width / 2, height / 2 + 8, 0xFFFFFFFF);
+                Math.round(HudSettings.scale * 100)), width / 2, height / 2 + 38, 0xFFFFFFFF);
         SeasonHud.render(graphics);
     }
 

@@ -24,6 +24,12 @@ public class HudTest implements FabricClientGameTest {
             save = world.getWorldSave();
             world.getClientWorld().waitForChunksRender();
             context.waitTicks(40);
+            // The countdown must run once time does.
+            world.getServer().runCommand("gamerule advance_time true");
+            long before = world.getServer().computeOnServer(server -> SeasonData.get(server).ticksLeft());
+            context.waitTicks(100);
+            long after = world.getServer().computeOnServer(server -> SeasonData.get(server).ticksLeft());
+            if (after >= before) throw new AssertionError("Countdown stands still: " + before + " -> " + after);
             context.takeScreenshot("1-spring");
             for (Season season : new Season[] {Season.SUMMER, Season.AUTUMN, Season.WINTER}) {
                 world.getServer().runCommand("season set " + season.id);
