@@ -4,7 +4,10 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import com.realisticseasons.world.Climate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 
 public final class SeasonCommand {
     private SeasonCommand() {}
@@ -19,17 +22,19 @@ public final class SeasonCommand {
             }));
         }
 
-        dispatcher.register(Commands.literal("season")
-                .executes(ctx -> show(ctx.getSource()))
-                .then(set)
-                .then(Commands.literal("next")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .executes(ctx -> {
-                            SeasonData data = SeasonData.get(ctx.getSource().getServer());
-                            SeasonManager.change(ctx.getSource().getServer(), data.season().next());
-                            return show(ctx.getSource());
-                        }))
-                .then(Commands.literal("info").executes(ctx -> info(ctx.getSource()))));
+        for (String name : new String[] {"season", "seasons"}) {
+            dispatcher.register(Commands.literal(name)
+                    .executes(ctx -> show(ctx.getSource()))
+                    .then(set)
+                    .then(Commands.literal("next")
+                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                            .executes(ctx -> {
+                                SeasonData data = SeasonData.get(ctx.getSource().getServer());
+                                SeasonManager.change(ctx.getSource().getServer(), data.season().next());
+                                return show(ctx.getSource());
+                            }))
+                    .then(Commands.literal("info").executes(ctx -> info(ctx.getSource()))));
+        }
     }
 
     private static int show(CommandSourceStack source) {
@@ -42,12 +47,21 @@ public final class SeasonCommand {
     private static int info(CommandSourceStack source) {
         SeasonData data = SeasonData.get(source.getServer());
         Season season = data.season();
+        ServerLevel level = source.getLevel();
+        ServerLevel overworld = source.getServer().overworld();
+        BlockPos pos = BlockPos.containing(source.getPosition());
+        int temperature = Climate.temperature(level, pos);
+        long left = data.ticksLeft();
+        boolean longDays = SeasonConfig.is("summerLongDays") && season == Season.SUMMER;
+        long real = Countdown.realTicks(overworld.getDayTime(), left, longDays);
+
         source.sendSuccess(() -> Component.translatable("command.realisticseasons.info",
-                Component.translatable(season.translationKey()),
-                data.day(), Season.DAYS,
-                Season.DAYS - data.day() + 1,
-                season.temperature(data.day()),
+                Component.translatable(season.translationKey()), data.day(), SeasonConfig.seasonDays(),
                 Component.translatable(season.next().translationKey())), false);
+        source.sendSuccess(() -> Component.translatable("command.realisticseasons.countdown",
+                left / Season.DAY_TICKS, Countdown.gameClock(left), Countdown.clock(real)), false);
+        source.sendSuccess(() -> Component.translatable("command.realisticseasons.climate", temperature,
+                Component.translatable(Climate.weather(level, pos, temperature).translationKey())), false);
         source.sendSuccess(() -> Component.translatable("command.realisticseasons.effects." + season.id), false);
         return 1;
     }

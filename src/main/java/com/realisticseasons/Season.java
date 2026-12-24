@@ -6,9 +6,8 @@ public enum Season {
     AUTUMN("autumn", 17, 4),
     WINTER("winter", -2, -9);
 
-    public static final int DAYS = 7;
+    public static final int DEFAULT_DAYS = 7;
     public static final long DAY_TICKS = 24000L;
-    public static final long LENGTH = DAYS * DAY_TICKS;
 
     public final String id;
     private final int startTemp;
@@ -24,9 +23,10 @@ public enum Season {
         return values()[(ordinal() + 1) % values().length];
     }
 
-    /** Flavour temperature in Celsius; day is 1..7. */
-    public int temperature(int day) {
-        return Math.round(startTemp + (endTemp - startTemp) * ((day - 1) / (float) (DAYS - 1)));
+    /** Base air temperature in Celsius on the given day of a season that lasts {@code days}. */
+    public float temperature(int day, int days) {
+        float progress = days <= 1 ? 0 : (day - 1) / (float) (days - 1);
+        return startTemp + (endTemp - startTemp) * progress;
     }
 
     public String translationKey() {

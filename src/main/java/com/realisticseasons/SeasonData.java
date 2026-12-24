@@ -35,7 +35,8 @@ public class SeasonData extends SavedData {
 
     public Season season() { return Season.byOrdinal(season); }
     public long ticks() { return ticks; }
-    public int day() { return (int) Math.min(Season.DAYS, ticks / Season.DAY_TICKS + 1); }
+    public int day() { return (int) Math.min(SeasonConfig.seasonDays(), ticks / Season.DAY_TICKS + 1); }
+    public long ticksLeft() { return Math.max(0, SeasonConfig.seasonDays() * Season.DAY_TICKS - ticks); }
     public float snowDepth() { return snowDepth; }
 
     public void setSeason(Season value) {

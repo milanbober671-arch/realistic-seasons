@@ -27,3 +27,13 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+
+// In-game smoke test: starts a real client and world, takes screenshots of the HUD.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "realisticseasons-test"
+        enableGameTests = false
+        eula = true
+    }
+}

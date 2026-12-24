@@ -5,7 +5,12 @@ import com.realisticseasons.Season;
 import com.realisticseasons.SeasonConfig;
 import com.realisticseasons.SeasonState;
 import com.realisticseasons.net.SeasonSyncPayload;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import org.lwjgl.glfw.GLFW;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -19,12 +24,37 @@ public class RealisticSeasonsClient implements ClientModInitializer {
     private static Season shownSeason;
     private static int shownDay;
 
+    private static void registerHud() {
+        HudSettings.load();
+        KeyMapping.Category category = KeyMapping.Category.register(RealisticSeasons.id("keys"));
+        KeyMapping toggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.realisticseasons.toggle_hud", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, category));
+        KeyMapping settings = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.realisticseasons.hud_settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, category));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (toggle.consumeClick()) {
+                HudSettings.enabled = !HudSettings.enabled;
+                HudSettings.save();
+            }
+            while (settings.consumeClick()) client.setScreen(new HudScreen());
+        });
+        HudElementRegistry.addLast(RealisticSeasons.id("season_hud"), (graphics, delta) -> {
+            Minecraft client = Minecraft.getInstance();
+            // Hidden with F1, under F3, and while the settings screen draws its own preview.
+            if (HudSettings.enabled && !client.options.hideGui && !client.getDebugOverlay().showDebugScreen()
+                    && !(client.screen instanceof HudScreen)) {
+                SeasonHud.render(graphics);
+            }
+        });
+    }
+
     @Override
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(SeasonSyncPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> {
                     Season season = Season.byOrdinal(payload.season());
-                    SeasonState.set(season, payload.day());
+                    SeasonState.set(season, payload.day(), payload.length());
+                    SeasonHud.accept(payload);
                     // Rebuild chunk meshes so the new colours appear.
                     if (season != shownSeason || payload.day() != shownDay) {
                         shownSeason = season;
@@ -34,12 +64,14 @@ public class RealisticSeasonsClient implements ClientModInitializer {
                 }));
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            SeasonState.set(Season.SPRING, 1);
+            SeasonState.set(Season.SPRING, 1, Season.DEFAULT_DAYS);
+            SeasonHud.data = null;
             shownSeason = null;
             Atmosphere.blizzard = 0;
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(ClientEffects::tick);
+        registerHud();
 
         // Oak-like trees use the biome colour.
         ColorProviderRegistry.BLOCK.register((state, view, pos, tintIndex) -> {

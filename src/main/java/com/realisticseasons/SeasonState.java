@@ -4,6 +4,7 @@ package com.realisticseasons;
 public final class SeasonState {
     private static volatile Season season = Season.SPRING;
     private static volatile int day = 1;
+    private static volatile int length = Season.DEFAULT_DAYS;
 
     private SeasonState() {}
 
@@ -11,9 +12,12 @@ public final class SeasonState {
     public static int day() { return day; }
 
     /** 0 on the first day of a season, 1 on the last. */
-    public static float progress() { return (day - 1) / (float) (Season.DAYS - 1); }
+    public static float progress() { return length <= 1 ? 0 : (day - 1) / (float) (length - 1); }
 
-    public static void set(Season newSeason, int newDay) {
+    public static int length() { return length; }
+
+    public static void set(Season newSeason, int newDay, int newLength) {
+        length = newLength;
         season = newSeason;
         day = newDay;
     }

@@ -1,7 +1,9 @@
 package com.realisticseasons;
 
 import com.realisticseasons.net.SeasonSyncPayload;
+import com.realisticseasons.world.Climate;
 import com.realisticseasons.world.WeatherController;
+import net.minecraft.core.BlockPos;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
@@ -21,7 +23,7 @@ public final class SeasonManager {
     public static void start(MinecraftServer server) {
         lastDayTime = -1;
         SeasonData data = SeasonData.get(server);
-        SeasonState.set(data.season(), data.day());
+        SeasonState.set(data.season(), data.day(), SeasonConfig.seasonDays());
     }
 
     public static void tick(ServerLevel level) {
@@ -49,10 +51,12 @@ public final class SeasonManager {
         }
         lastDayTime = after;
 
-        if (data.ticks() >= Season.LENGTH) {
+        if (data.ticksLeft() <= 0) {
             change(server, data.season().next());
         } else if (data.day() != SeasonState.day() || data.season() != SeasonState.season()) {
-            SeasonState.set(data.season(), data.day());
+            SeasonState.set(data.season(), data.day(), SeasonConfig.seasonDays());
+            syncAll(server);
+        } else if (serverTicks % 20 == 0) {
             syncAll(server);
         }
     }
@@ -60,7 +64,7 @@ public final class SeasonManager {
     public static void change(MinecraftServer server, Season season) {
         SeasonData data = SeasonData.get(server);
         data.setSeason(season);
-        SeasonState.set(season, 1);
+        SeasonState.set(season, 1, SeasonConfig.seasonDays());
         syncAll(server);
         WeatherController.roll(server.overworld());
 
@@ -75,9 +79,21 @@ public final class SeasonManager {
 
     public static void sync(ServerPlayer player) {
         if (ServerPlayNetworking.canSend(player, SeasonSyncPayload.TYPE)) {
-            ServerPlayNetworking.send(player,
-                    new SeasonSyncPayload(SeasonState.season().ordinal(), SeasonState.day()));
+            ServerPlayNetworking.send(player, snapshot(player));
         }
+    }
+
+    private static SeasonSyncPayload snapshot(ServerPlayer player) {
+        ServerLevel here = (ServerLevel) player.level();
+        ServerLevel overworld = here.getServer().overworld();
+        SeasonData data = SeasonData.get(here.getServer());
+        BlockPos pos = BlockPos.containing(player.getEyePosition());
+        int temperature = Climate.temperature(here, pos);
+        boolean longDays = SeasonConfig.is("summerLongDays") && data.season() == Season.SUMMER;
+        return new SeasonSyncPayload(data.season().ordinal(), data.day(), SeasonConfig.seasonDays(),
+                data.ticksLeft(), Countdown.realTicks(overworld.getDayTime(), data.ticksLeft(), longDays),
+                overworld.getGameRules().get(GameRules.ADVANCE_TIME), temperature,
+                Climate.weather(here, pos, temperature).ordinal());
     }
 
     private static void syncAll(MinecraftServer server) {
