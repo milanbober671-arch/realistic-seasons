@@ -71,3 +71,25 @@ jobs:
           path: |
             build/smoke-*.log
             run/crash-reports/
+
+  report:
+    name: Save result to branch ci-report
+    needs: [build, server-test, client-test]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "commit $GITHUB_SHA" > report.txt
+          echo "build=${{ needs.build.result }} server=${{ needs.server-test.result }} client=${{ needs.client-test.result }}" >> report.txt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[] | select(.conclusion=="failure") | .id' |
+          while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" | grep -vE 'Z[[:space:]]+at ' | tail -n 800
+          done >> report.txt
+          git init -q out && cp report.txt out/ && cd out && git add report.txt
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "CI report"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:ci-report
