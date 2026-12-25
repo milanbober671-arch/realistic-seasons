@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticseasons:block/puddle"
+      },
+      {
+        "model": "realisticseasons:block/puddle",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/puddle",
+        "y": 180
+      }
+    ]
+  }
+}

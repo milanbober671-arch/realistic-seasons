@@ -1,0 +1,32 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "top": "realisticseasons:block/ice_glaze",
+    "particle": "realisticseasons:block/ice_glaze"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.15,
+        0
+      ],
+      "to": [
+        16,
+        0.15,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

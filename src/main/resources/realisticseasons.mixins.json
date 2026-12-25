@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "pl.realisticseasons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnimalEntityMixin",
+    "BiomeMixin",
+    "CropGrowthMixin",
+    "LivingEntityMixin",
+    "MobEntityAccessor",
+    "SaplingGrowthMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

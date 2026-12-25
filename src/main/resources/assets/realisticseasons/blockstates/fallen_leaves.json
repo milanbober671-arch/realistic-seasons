@@ -1,0 +1,276 @@
+{
+  "variants": {
+    "layers=1,shade=yellow": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_1"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_1",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_1",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_1",
+        "y": 270
+      }
+    ],
+    "layers=2,shade=yellow": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_2"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_2",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_2",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_2",
+        "y": 270
+      }
+    ],
+    "layers=3,shade=yellow": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_3"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_3",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_3",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_3",
+        "y": 270
+      }
+    ],
+    "layers=4,shade=yellow": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_4"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_4",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_4",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_yellow_4",
+        "y": 270
+      }
+    ],
+    "layers=1,shade=orange": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_1"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_1",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_1",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_1",
+        "y": 270
+      }
+    ],
+    "layers=2,shade=orange": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_2"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_2",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_2",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_2",
+        "y": 270
+      }
+    ],
+    "layers=3,shade=orange": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_3"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_3",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_3",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_3",
+        "y": 270
+      }
+    ],
+    "layers=4,shade=orange": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_4"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_4",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_4",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_orange_4",
+        "y": 270
+      }
+    ],
+    "layers=1,shade=red": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_1"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_1",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_1",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_1",
+        "y": 270
+      }
+    ],
+    "layers=2,shade=red": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_2"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_2",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_2",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_2",
+        "y": 270
+      }
+    ],
+    "layers=3,shade=red": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_3"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_3",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_3",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_3",
+        "y": 270
+      }
+    ],
+    "layers=4,shade=red": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_4"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_4",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_4",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_red_4",
+        "y": 270
+      }
+    ],
+    "layers=1,shade=brown": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_1"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_1",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_1",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_1",
+        "y": 270
+      }
+    ],
+    "layers=2,shade=brown": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_2"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_2",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_2",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_2",
+        "y": 270
+      }
+    ],
+    "layers=3,shade=brown": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_3"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_3",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_3",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_3",
+        "y": 270
+      }
+    ],
+    "layers=4,shade=brown": [
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_4"
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_4",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_4",
+        "y": 180
+      },
+      {
+        "model": "realisticseasons:block/fallen_leaves_brown_4",
+        "y": 270
+      }
+    ]
+  }
+}

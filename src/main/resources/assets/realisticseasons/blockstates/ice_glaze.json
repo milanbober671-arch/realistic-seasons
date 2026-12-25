@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticseasons:block/ice_glaze"
+      },
+      {
+        "model": "realisticseasons:block/ice_glaze",
+        "y": 90
+      },
+      {
+        "model": "realisticseasons:block/ice_glaze",
+        "y": 180
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "realisticseasons",
+  "version": "${version}",
+  "name": "Realistic Seasons",
+  "description": "Four living seasons with climate, weather, body temperature, snow, leaves and a seasonal ecosystem.",
+  "authors": ["Realistic Seasons contributors"],
+  "license": "MIT",
+  "icon": "assets/realisticseasons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["pl.realisticseasons.RealisticSeasons"],
+    "client": ["pl.realisticseasons.client.RealisticSeasonsClient"]
+  },
+  "mixins": [
+    "realisticseasons.mixins.json",
+    { "config": "realisticseasons.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

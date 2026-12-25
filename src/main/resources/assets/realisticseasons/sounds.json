@@ -1,0 +1,59 @@
+{
+  "ambient.wind": {
+    "subtitle": "subtitles.realisticseasons.ambient.wind",
+    "sounds": [
+      {
+        "name": "realisticseasons:ambient/wind",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blizzard": {
+    "subtitle": "subtitles.realisticseasons.ambient.blizzard",
+    "sounds": [
+      {
+        "name": "realisticseasons:ambient/blizzard",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.birds": {
+    "subtitle": "subtitles.realisticseasons.ambient.birds",
+    "sounds": [
+      "realisticseasons:ambient/birds1",
+      "realisticseasons:ambient/birds2",
+      "realisticseasons:ambient/birds3"
+    ]
+  },
+  "ambient.crickets": {
+    "subtitle": "subtitles.realisticseasons.ambient.crickets",
+    "sounds": [
+      "realisticseasons:ambient/crickets1",
+      "realisticseasons:ambient/crickets2"
+    ]
+  },
+  "weather.hail": {
+    "subtitle": "subtitles.realisticseasons.weather.hail",
+    "sounds": [
+      "realisticseasons:weather/hail1",
+      "realisticseasons:weather/hail2",
+      "realisticseasons:weather/hail3"
+    ]
+  },
+  "step.snow_crunch": {
+    "subtitle": "subtitles.realisticseasons.step.snow_crunch",
+    "sounds": [
+      "realisticseasons:step/snow_crunch1",
+      "realisticseasons:step/snow_crunch2",
+      "realisticseasons:step/snow_crunch3"
+    ]
+  },
+  "step.leaves_rustle": {
+    "subtitle": "subtitles.realisticseasons.step.leaves_rustle",
+    "sounds": [
+      "realisticseasons:step/leaves_rustle1",
+      "realisticseasons:step/leaves_rustle2",
+      "realisticseasons:step/leaves_rustle3"
+    ]
+  }
+}
