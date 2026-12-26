@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.realisticseasons.ClimateContext;
 
-/** Rain becomes snow in cold seasons, and snowy biomes get rain in warm ones. */
+/** Every biome gets the same kind of precipitation, chosen by season and weather. */
 @Mixin(Biome.class)
 public abstract class BiomeMixin {
 	@Inject(method = "getPrecipitation", at = @At("RETURN"), cancellable = true)
@@ -18,7 +18,7 @@ public abstract class BiomeMixin {
 		if (snapshot == null || cir.getReturnValue() == Biome.Precipitation.NONE) {
 			return;
 		}
-		float temperature = ClimateContext.biomeTemperature((Biome) (Object) this, snapshot);
-		cir.setReturnValue(temperature <= 0.5f ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN);
+		cir.setReturnValue(snapshot.weather().fallsAsSnow(snapshot.season())
+				? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN);
 	}
 }

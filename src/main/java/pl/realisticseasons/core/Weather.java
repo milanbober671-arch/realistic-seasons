@@ -3,7 +3,7 @@ package pl.realisticseasons.core;
 import java.util.Locale;
 
 public enum Weather {
-	CLEAR, CLOUDY, FOG, DRIZZLE, RAIN, DOWNPOUR, THUNDERSTORM, HAIL, FREEZING_RAIN, SNOW, BLIZZARD, HEATWAVE;
+	CLEAR, CLOUDY, FOG, DRIZZLE, RAIN, DOWNPOUR, THUNDERSTORM, HAIL, FREEZING_RAIN, SNOW, BLIZZARD, HEATWAVE, WIND;
 
 	public String key() {
 		return name().toLowerCase(Locale.ROOT);
@@ -11,6 +11,35 @@ public enum Weather {
 
 	public static Weather byId(int id) {
 		return id >= 0 && id < values().length ? values()[id] : CLEAR;
+	}
+
+	public static Weather fromKey(String key) {
+		for (Weather weather : values()) {
+			if (weather.key().equalsIgnoreCase(key)) {
+				return weather;
+			}
+		}
+		return null;
+	}
+
+	/** Each kind of weather belongs to certain seasons. */
+	public boolean allowedIn(Season season) {
+		return switch (this) {
+			case CLEAR, CLOUDY, FOG, WIND -> true;
+			case DRIZZLE, RAIN, DOWNPOUR, THUNDERSTORM -> season != Season.WINTER;
+			case HAIL -> season == Season.SPRING || season == Season.SUMMER;
+			case HEATWAVE -> season == Season.SUMMER;
+			case FREEZING_RAIN, SNOW, BLIZZARD -> season == Season.WINTER;
+		};
+	}
+
+	/**
+	 * Whether the sky drops snow. The biome plays no part, so rain and snow are
+	 * never seen side by side: winter means snow (except freezing rain), the
+	 * other seasons mean rain.
+	 */
+	public boolean fallsAsSnow(Season season) {
+		return season == Season.WINTER && this != FREEZING_RAIN;
 	}
 
 	public boolean precipitates() {
@@ -32,20 +61,20 @@ public enum Weather {
 	}
 
 	/**
-	 * The sky state is shared by the whole world; what a given place experiences
-	 * depends on its own temperature and climate.
+	 * The sky state is shared by the whole world; deserts stay dry and a heatwave
+	 * is only felt where it is warm enough.
 	 */
-	public Weather localise(float temperature, ClimateType climate) {
+	public Weather localise(Season season, float temperature, ClimateType climate) {
 		if (climate == ClimateType.ARID && precipitates()) {
 			return CLOUDY;
 		}
+		boolean winter = season == Season.WINTER;
 		return switch (this) {
-			case DRIZZLE, RAIN -> temperature <= 0 ? SNOW : this;
-			case DOWNPOUR, THUNDERSTORM -> temperature <= 0 ? BLIZZARD : this;
-			case SNOW -> temperature > 2 ? RAIN : this;
-			case BLIZZARD -> temperature > 2 ? DOWNPOUR : this;
-			case HAIL -> temperature < 8 ? (temperature <= 0 ? SNOW : RAIN) : this;
-			case FREEZING_RAIN -> temperature > 1.5f ? RAIN : (temperature < -8 ? SNOW : this);
+			// The first two cases happen in winter only when custom weather is off.
+			case DRIZZLE, RAIN, HAIL -> winter ? SNOW : this;
+			case DOWNPOUR, THUNDERSTORM -> winter ? BLIZZARD : this;
+			case SNOW -> winter ? this : RAIN;
+			case BLIZZARD -> winter ? this : DOWNPOUR;
 			case HEATWAVE -> temperature < 20 ? CLEAR : this;
 			default -> this;
 		};

@@ -39,6 +39,7 @@ public final class TemperatureModel {
 			case HAIL -> -6;
 			case BLIZZARD -> -8;
 			case HEATWAVE -> 8;
+			case WIND -> -2;
 		};
 	}
 

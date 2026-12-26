@@ -73,7 +73,7 @@ public final class SurfaceSimulator {
 		ClimateType climate = ClimateContext.climateOf(world.getBiome(pos));
 		float temperature = TemperatureModel.ambient(climate, date.season(), date.progress(), world.getTimeOfDay(),
 				pos.getY(), state.weather, SeasonManager.day());
-		Weather local = state.weather.localise(temperature, climate);
+		Weather local = state.weather.localise(date.season(), temperature, climate);
 
 		if (config.waterFreezing && water(world, groundPos, ground, cover, temperature, climate, random)) {
 			return;
@@ -153,7 +153,9 @@ public final class SurfaceSimulator {
 		if (climate == ClimateType.SNOWY) {
 			target = Math.max(target, Math.min(current, 1));
 		}
-		if (target > current && temperature <= 1) {
+		boolean snowing = local == Weather.SNOW || local == Weather.BLIZZARD;
+		// Falling snow settles even when the air is slightly above freezing.
+		if (target > current && temperature <= (snowing ? 5 : 1)) {
 			BlockState snow = Blocks.SNOW.getDefaultState().with(SnowBlock.LAYERS, current + 1);
 			if (world.getLightLevel(LightType.BLOCK, pos) < 10 && snow.canPlaceAt(world, pos)) {
 				world.setBlockState(pos, snow, FLAGS);
@@ -166,11 +168,11 @@ public final class SurfaceSimulator {
 
 	private static void glaze(ServerWorld world, BlockPos pos, BlockPos groundPos, BlockState cover,
 			float temperature, Weather local, Random random) {
-		if (local == Weather.FREEZING_RAIN && cover.isAir() && world.isSkyVisible(pos)
+		if (local == Weather.FREEZING_RAIN && temperature < 8 && cover.isAir() && world.isSkyVisible(pos)
 				&& world.getBlockState(groundPos).isSideSolidFullSquare(world, groundPos, Direction.UP)
 				&& random.nextInt(3) == 0) {
 			world.setBlockState(pos, ModBlocks.ICE_GLAZE.getDefaultState(), FLAGS);
-		} else if (cover.isOf(ModBlocks.ICE_GLAZE) && temperature > 1) {
+		} else if (cover.isOf(ModBlocks.ICE_GLAZE) && local != Weather.FREEZING_RAIN && temperature > 1) {
 			world.removeBlock(pos, false);
 		}
 	}

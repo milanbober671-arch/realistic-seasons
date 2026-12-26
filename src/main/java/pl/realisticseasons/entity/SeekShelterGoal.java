@@ -42,7 +42,7 @@ public class SeekShelterGoal extends Goal {
 		ClimateType climate = ClimateContext.climateOf(world.getBiome(pos));
 		float temperature = TemperatureModel.ambient(climate, snapshot.season(), snapshot.progress(),
 				snapshot.timeOfDay(), pos.getY(), snapshot.weather(), snapshot.day());
-		Weather local = snapshot.weather().localise(temperature, climate);
+		Weather local = snapshot.weather().localise(snapshot.season(), temperature, climate);
 		boolean bad = local == Weather.THUNDERSTORM || local == Weather.BLIZZARD || local == Weather.HAIL
 				|| local == Weather.DOWNPOUR || temperature < -12 || temperature > 34;
 		if (!bad) {

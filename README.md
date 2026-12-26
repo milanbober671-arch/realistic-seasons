@@ -4,7 +4,7 @@ Mod czterech pór roku dla **Minecraft Java 1.21.11 (Fabric)**: klimat zależny 
 
 ![ikona](src/main/resources/assets/realisticseasons/icon.png)
 
-> **Stan projektu (2.0.0):** logika symulacji ma testy jednostkowe. Zachowanie w grze sprawdza GitHub Actions (serwer: komendy, pogoda, zapis; klient: start i zasoby). Wygląd, HUD, multiplayer i wydajność trzeba sprawdzić ręcznie według [listy testów](docs/TESTY.md). Przeczytaj też [znane ograniczenia](docs/OGRANICZENIA.md).
+> **Stan projektu (2.1.0):** logika symulacji ma testy jednostkowe. Zachowanie w grze sprawdza GitHub Actions (serwer: komendy, pogoda, zapis; klient: start i zasoby). Wygląd, HUD, multiplayer i wydajność trzeba sprawdzić ręcznie według [listy testów](docs/TESTY.md). Przeczytaj też [znane ograniczenia](docs/OGRANICZENIA.md).
 
 ## Wymagania
 
@@ -40,7 +40,7 @@ Pełny opis: [docs/FUNKCJE.md](docs/FUNKCJE.md).
 |---|---|
 | `/seasons info` | każdy |
 | `/seasons set spring\|summer\|autumn\|winter` | operator |
-| `/seasons weather <typ>` | operator |
+| `/seasons weather` (lista) i `/seasons weather <typ>` | operator |
 | `/seasons skip <dni>` | operator |
 | `/seasons reload` | operator |
 

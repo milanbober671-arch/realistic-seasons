@@ -78,7 +78,7 @@ public final class PlayerClimate {
 			if (overworld) {
 				ambient = TemperatureModel.ambient(climate, date.season(), date.progress(), world.getTimeOfDay(),
 						pos.getY(), state.weather, SeasonManager.day());
-				local = state.weather.localise(ambient, climate);
+				local = state.weather.localise(date.season(), ambient, climate);
 				if (!sky && pos.getY() < world.getSeaLevel() - 10) {
 					ambient = 12; // caves stay at a steady temperature
 				}

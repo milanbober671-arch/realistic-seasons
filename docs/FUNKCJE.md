@@ -24,7 +24,17 @@ Pora roku z ikoną i kolorem, dzień, następna pora, liczba dni i dokładny cza
 
 ## Pogoda
 
-Bezchmurnie, pochmurno, mgła, mżawka, deszcz, ulewa, burza, grad, marznący deszcz, śnieg, śnieżyca, fala upałów. Losowana z wagami zależnymi od pory roku; to, co widzi gracz, zależy od temperatury i klimatu biomu (np. deszcz staje się śniegiem, na pustyni nie pada). Wiatr ma siłę i kierunek i działa na liście, śnieg i cząsteczki. Komenda `/weather` i sen są respektowane.
+Pogoda jest losowana z wagami zależnymi od pory roku i można ją wybrać komendą `/seasons weather`.
+
+| Pogoda | Komenda | Wiosna | Lato | Jesień | Zima |
+|---|---|---|---|---|---|
+| Bezchmurnie, pochmurno, mgła, wiatr | `clear`, `cloudy`, `fog`, `wind` | tak | tak | tak | tak |
+| Mżawka, deszcz, ulewa, burza | `drizzle`, `rain`, `downpour`, `thunderstorm` | tak | tak | tak | — |
+| Grad | `hail` | tak | tak | — | — |
+| Fala upałów | `heatwave` | — | tak | — | — |
+| Śnieg, śnieżyca, marznący deszcz | `snow`, `blizzard`, `freezing_rain` | — | — | — | tak |
+
+Zimą we wszystkich biomach pada śnieg (przy marznącym deszczu tylko deszcz), w pozostałych porach deszcz, więc oba nie pojawiają się obok siebie. Na pustyni nie pada. Wiatr ma siłę i kierunek i działa na liście, śnieg i cząsteczki. Komenda `/weather` i sen są respektowane.
 
 ## Jesień
 

@@ -56,10 +56,12 @@ public final class AmbientEffects {
 		double windX = Math.cos(sync.windAngle()) * sync.wind();
 		double windZ = Math.sin(sync.windAngle()) * sync.wind();
 
-		foliage(world, centre, season, sync, windX, windZ, quality, random);
+		foliage(world, centre, season, weather, sync, windX, windZ, quality, random);
 
-		if (weather == Weather.BLIZZARD) {
-			for (int i = 0; i < quality * 14; i++) {
+		// A windy winter day blows a little loose snow around.
+		int gusts = weather == Weather.BLIZZARD ? 14 : weather == Weather.WIND && season == Season.WINTER ? 3 : 0;
+		if (gusts > 0) {
+			for (int i = 0; i < quality * gusts; i++) {
 				double x = centre.getX() + random.nextDouble() * 24 - 12 - windX * 8;
 				double y = centre.getY() + random.nextDouble() * 7 - 1;
 				double z = centre.getZ() + random.nextDouble() * 24 - 12 - windZ * 8;
@@ -118,13 +120,16 @@ public final class AmbientEffects {
 		fogDistance += Math.max(-1f, Math.min(1f, distance - fogDistance));
 	}
 
-	private static void foliage(ClientWorld world, BlockPos centre, Season season, SeasonSyncPayload sync,
+	private static void foliage(ClientWorld world, BlockPos centre, Season season, Weather weather, SeasonSyncPayload sync,
 			double windX, double windZ, int quality, Random random) {
 		float rate = switch (season) {
 			case AUTUMN -> 0.35f;
 			case SPRING, SUMMER -> 0.015f;
 			case WINTER -> 0;
 		};
+		if (weather == Weather.WIND && season != Season.WINTER) {
+			rate = Math.max(rate, 0.12f); // strong wind tears leaves off in any season
+		}
 		rate *= 0.5f + sync.wind();
 		for (int i = 0; i < quality * 60; i++) {
 			BlockPos pos = centre.add(random.nextInt(33) - 16, random.nextInt(17) - 4, random.nextInt(33) - 16);

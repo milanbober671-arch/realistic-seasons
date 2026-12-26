@@ -6,6 +6,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import pl.realisticseasons.ClimateContext;
+import pl.realisticseasons.core.Weather;
 
 /** Slippery crust left by freezing rain or frozen puddles. */
 public class IceGlazeBlock extends GroundCoverBlock {
@@ -23,7 +24,7 @@ public class IceGlazeBlock extends GroundCoverBlock {
 	@Override
 	protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
 		ClimateContext.Snapshot snapshot = ClimateContext.get();
-		if (snapshot != null && ClimateContext.biomeTemperature(world.getBiome(pos).value(), snapshot) > 1) {
+		if (snapshot != null && snapshot.weather() != Weather.FREEZING_RAIN && ClimateContext.biomeTemperature(world.getBiome(pos).value(), snapshot) > 1) {
 			world.removeBlock(pos, false);
 		}
 	}

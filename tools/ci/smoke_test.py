@@ -155,15 +155,21 @@ def server():
         expect(rcon.command("seasons info"), "Spring", "Day 1/30")
         expect(rcon.command("seasons set winter"), "Winter")
         expect(rcon.command("seasons info"), "Winter", "Day 1/30", "Spring")
-        for weather in ("snow", "blizzard", "freezing_rain", "hail", "thunderstorm", "heatwave", "clear"):
-            rcon.command(f"seasons weather {weather}")
+        expect(rcon.command("seasons weather"), "Blizzard", "Wind")
+        for weather in ("blizzard", "freezing_rain", "wind", "fog", "clear", "snow"):
+            expect(rcon.command(f"seasons weather {weather}"), "Weather set")
             time.sleep(3)
+        expect(rcon.command("seasons info"), "Weather: Snow")
+        for weather in ("rain", "hail", "thunderstorm", "heatwave"):
+            expect(rcon.command(f"seasons weather {weather}"), "does not occur")
         expect(rcon.command("seasons skip 3"), "3")
         expect(rcon.command("seasons info"), "Day 4/30")
         for season in ("spring", "summer", "autumn"):
             rcon.command(f"seasons set {season}")
             time.sleep(8)
             expect(rcon.command("seasons info"), season.capitalize(), "Day 1/30")
+            expect(rcon.command("seasons weather rain"), "Weather set")
+            expect(rcon.command("seasons weather snow"), "does not occur")
         expect(rcon.command("seasons skip 3"), "3")
         expect(rcon.command("seasons reload"), "reloaded")
         stop_server(game, rcon)

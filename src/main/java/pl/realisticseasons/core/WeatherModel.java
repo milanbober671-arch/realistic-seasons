@@ -6,11 +6,11 @@ import java.util.Random;
 public final class WeatherModel {
 	/** Order matches {@link Weather}. */
 	private static final int[][] WEIGHTS = {
-		// clr cld fog drz rai dwn thu hai frz snw blz heat
-		{30, 16, 8, 14, 18, 8, 5, 1, 0, 0, 0, 0},   // spring
-		{46, 12, 2, 4, 8, 3, 10, 4, 0, 0, 0, 11},   // summer
-		{24, 22, 16, 16, 14, 4, 3, 0, 1, 0, 0, 0},  // autumn
-		{28, 18, 8, 0, 0, 0, 0, 0, 7, 28, 11, 0},   // winter
+		// clr cld fog drz rai dwn thu hai frz snw blz heat wind
+		{30, 16, 8, 14, 18, 8, 5, 1, 0, 0, 0, 0, 6},    // spring
+		{46, 12, 2, 4, 8, 3, 10, 4, 0, 0, 0, 11, 3},    // summer
+		{24, 22, 16, 16, 14, 4, 3, 0, 0, 0, 0, 0, 14},  // autumn
+		{28, 18, 8, 0, 0, 0, 0, 0, 7, 28, 11, 0, 6},    // winter
 	};
 
 	public record Pick(Weather weather, int duration) {
@@ -64,6 +64,7 @@ public final class WeatherModel {
 			case FREEZING_RAIN -> between(random, 1500, 4000);
 			case BLIZZARD -> between(random, 3000, 8000);
 			case HEATWAVE -> between(random, 24000, 72000);
+			case WIND -> between(random, 3000, 8000);
 		};
 	}
 
@@ -74,6 +75,7 @@ public final class WeatherModel {
 			case FOG, HEATWAVE -> 0.05f;
 			case THUNDERSTORM, DOWNPOUR, HAIL -> 0.75f;
 			case BLIZZARD -> 0.95f;
+			case WIND -> 0.9f;
 			case RAIN, FREEZING_RAIN -> base + 0.15f;
 			default -> base;
 		};

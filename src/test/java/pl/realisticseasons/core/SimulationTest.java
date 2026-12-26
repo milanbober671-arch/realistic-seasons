@@ -68,11 +68,33 @@ class SimulationTest {
 	}
 
 	@Test
-	void weatherAdaptsToLocalClimate() {
-		assertEquals(Weather.SNOW, Weather.RAIN.localise(-4, ClimateType.TEMPERATE));
-		assertEquals(Weather.RAIN, Weather.SNOW.localise(8, ClimateType.TEMPERATE));
-		assertEquals(Weather.CLOUDY, Weather.RAIN.localise(20, ClimateType.ARID));
-		assertEquals(Weather.RAIN, Weather.FREEZING_RAIN.localise(5, ClimateType.TEMPERATE));
+	void rainAndSnowNeverMix() {
+		for (ClimateType climate : ClimateType.values()) {
+			if (climate == ClimateType.ARID) {
+				continue;
+			}
+			// Winter gives snow at any temperature, the other seasons rain.
+			assertEquals(Weather.SNOW, Weather.SNOW.localise(Season.WINTER, 8, climate));
+			assertEquals(Weather.SNOW, Weather.RAIN.localise(Season.WINTER, 8, climate));
+			assertEquals(Weather.RAIN, Weather.RAIN.localise(Season.AUTUMN, -8, climate));
+		}
+		assertEquals(Weather.CLOUDY, Weather.RAIN.localise(Season.SUMMER, 20, ClimateType.ARID));
+		for (Weather weather : Weather.values()) {
+			assertTrue(weather.fallsAsSnow(Season.WINTER) == (weather != Weather.FREEZING_RAIN));
+			assertTrue(!weather.fallsAsSnow(Season.SPRING) && !weather.fallsAsSnow(Season.AUTUMN));
+		}
+	}
+
+	@Test
+	void everyWeatherBelongsToItsSeasons() {
+		for (Season season : Season.values()) {
+			for (Weather weather : Weather.values()) {
+				assertTrue(weather.allowedIn(season) == (WeatherModel.weight(season, weather, 1) > 0),
+						season + " " + weather);
+			}
+		}
+		assertTrue(!Weather.RAIN.allowedIn(Season.WINTER) && !Weather.SNOW.allowedIn(Season.SUMMER));
+		assertTrue(Weather.BLIZZARD.allowedIn(Season.WINTER) && Weather.WIND.allowedIn(Season.AUTUMN));
 	}
 
 	@Test

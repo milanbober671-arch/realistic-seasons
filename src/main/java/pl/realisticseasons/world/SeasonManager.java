@@ -96,7 +96,7 @@ public final class SeasonManager {
 			int i = climate.ordinal();
 			float temperature = TemperatureModel.ambient(climate, date.season(), date.progress(), time, 64,
 					state.weather, day());
-			Weather local = state.weather.localise(temperature, climate);
+			Weather local = state.weather.localise(date.season(), temperature, climate);
 			state.snowDepth[i] = config.snowAccumulation
 					? GroundModel.snowDepth(state.snowDepth[i], local, temperature, config.maxSnowLayers, seconds)
 					: 0;

@@ -2,13 +2,20 @@ package pl.realisticseasons.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import java.util.Arrays;
 import java.util.Locale;
+import java.util.stream.Stream;
+import net.minecraft.command.CommandSource;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.ClickEvent;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import pl.realisticseasons.ClimateContext;
 import pl.realisticseasons.config.ConfigManager;
 import pl.realisticseasons.core.BodyTemperature;
@@ -17,6 +24,7 @@ import pl.realisticseasons.core.Season;
 import pl.realisticseasons.core.SeasonCalendar;
 import pl.realisticseasons.core.TemperatureModel;
 import pl.realisticseasons.core.Weather;
+import pl.realisticseasons.core.WeatherModel;
 import pl.realisticseasons.world.SeasonManager;
 import pl.realisticseasons.world.SeasonState;
 import pl.realisticseasons.world.WeatherController;
@@ -34,14 +42,11 @@ public final class SeasonsCommand {
 						Text.translatable("season.realisticseasons." + season.key())));
 			}));
 		}
-		LiteralArgumentBuilder<ServerCommandSource> weather = admin("weather");
-		for (Weather type : Weather.values()) {
-			weather.then(CommandManager.literal(type.key()).executes(context -> {
-				WeatherController.apply(context.getSource().getServer().getOverworld(), SeasonManager.state(), type, 6000);
-				return reply(context, Text.translatable("command.realisticseasons.weather",
-						Text.translatable("weather.realisticseasons." + type.key())));
-			}));
-		}
+		// Without an argument the command shows a clickable list for the current season.
+		LiteralArgumentBuilder<ServerCommandSource> weather = admin("weather").executes(SeasonsCommand::weatherMenu);
+		weather.then(CommandManager.argument("type", StringArgumentType.word())
+				.suggests((context, builder) -> CommandSource.suggestMatching(available().map(Weather::key), builder))
+				.executes(SeasonsCommand::chooseWeather));
 		dispatcher.register(CommandManager.literal("seasons")
 				.then(CommandManager.literal("info").executes(SeasonsCommand::info))
 				.then(set)
@@ -56,6 +61,57 @@ public final class SeasonsCommand {
 					return reply(context, Text.translatable(ok ? "command.realisticseasons.reload"
 							: "command.realisticseasons.reload_failed"));
 				})));
+	}
+
+	private static Stream<Weather> available() {
+		Season season = SeasonManager.state() == null ? Season.SPRING : SeasonManager.date().season();
+		return Arrays.stream(Weather.values()).filter(weather -> weather.allowedIn(season));
+	}
+
+	private static Text weatherName(Weather weather) {
+		return Text.translatable("weather.realisticseasons." + weather.key());
+	}
+
+	private static Text seasonName(Season season) {
+		return Text.translatable("season.realisticseasons." + season.key());
+	}
+
+	private static int weatherMenu(CommandContext<ServerCommandSource> context) {
+		if (SeasonManager.state() == null) {
+			return 0;
+		}
+		MutableText list = Text.translatable("command.realisticseasons.weather.choose",
+				seasonName(SeasonManager.date().season()));
+		available().forEach(type -> list.append(" ").append(Text.empty()
+				.append("[").append(weatherName(type)).append("]")
+				.styled(style -> style.withColor(Formatting.AQUA)
+						.withClickEvent(new ClickEvent.RunCommand("/seasons weather " + type.key())))));
+		line(context.getSource(), list);
+		return 1;
+	}
+
+	private static int chooseWeather(CommandContext<ServerCommandSource> context) {
+		ServerCommandSource source = context.getSource();
+		SeasonState state = SeasonManager.state();
+		if (state == null) {
+			return 0;
+		}
+		String key = StringArgumentType.getString(context, "type");
+		Weather type = Weather.fromKey(key);
+		if (type == null) {
+			source.sendError(Text.translatable("command.realisticseasons.weather.unknown", key));
+			return 0;
+		}
+		Season season = SeasonManager.date().season();
+		if (!type.allowedIn(season)) {
+			source.sendError(Text.translatable("command.realisticseasons.weather.wrong_season",
+					weatherName(type), seasonName(season)));
+			return 0;
+		}
+		WeatherController.apply(source.getServer().getOverworld(), state, type, 6000);
+		state.wind = WeatherModel.windTarget(type, season);
+		source.getServer().getPlayerManager().getPlayerList().forEach(SeasonManager::sync);
+		return reply(context, Text.translatable("command.realisticseasons.weather", weatherName(type)));
 	}
 
 	private static LiteralArgumentBuilder<ServerCommandSource> admin(String name) {
@@ -81,7 +137,7 @@ public final class SeasonsCommand {
 		ClimateType climate = ClimateContext.climateOf(world.getBiome(pos));
 		float temperature = TemperatureModel.ambient(climate, date.season(), date.progress(), world.getTimeOfDay(),
 				pos.getY(), snapshot.weather(), snapshot.day());
-		Weather local = state.weather.localise(temperature, climate);
+		Weather local = state.weather.localise(date.season(), temperature, climate);
 		long left = date.ticksRemaining();
 
 		line(source, Text.translatable("command.realisticseasons.info.season",
