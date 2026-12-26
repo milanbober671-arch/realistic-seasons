@@ -42,6 +42,16 @@ public final class SeasonConfig {
 		};
 	}
 
+	public void setLength(Season season, int days) {
+		switch (season) {
+			case SPRING -> springLengthDays = days;
+			case SUMMER -> summerLengthDays = days;
+			case AUTUMN -> autumnLengthDays = days;
+			case WINTER -> winterLengthDays = days;
+		}
+		sanitize();
+	}
+
 	public int[] lengths() {
 		return new int[] {springLengthDays, summerLengthDays, autumnLengthDays, winterLengthDays};
 	}

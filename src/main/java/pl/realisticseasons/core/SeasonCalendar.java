@@ -55,6 +55,14 @@ public final class SeasonCalendar {
 		return year * yearTicks(lengths) + startOf(target, lengths) + Math.floorMod(timeOfDay, TICKS_PER_DAY);
 	}
 
+	/** The same year, season, day and time of day under different season lengths. */
+	public static long remap(long position, int[] from, int[] to) {
+		SeasonDate date = at(position, from);
+		long day = Math.min(date.day(), to[date.season().ordinal()]) - 1;
+		return date.year() * yearTicks(to) + startOf(date.season(), to) + day * TICKS_PER_DAY
+				+ Math.floorMod(position, TICKS_PER_DAY);
+	}
+
 	/**
 	 * How many ticks the calendar should move when the world clock changes from
 	 * {@code previous} to {@code current}. Setting the clock backwards (for

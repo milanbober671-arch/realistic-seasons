@@ -39,6 +39,19 @@ class SimulationTest {
 	}
 
 	@Test
+	void changingLengthsKeepsSeasonDayAndHour() {
+		long position = SeasonCalendar.startOf(Season.AUTUMN, LENGTHS) + 17 * DAY + 6000;
+		int[] shorter = {10, 10, 10, 10};
+		SeasonCalendar.SeasonDate date = SeasonCalendar.at(SeasonCalendar.remap(position, LENGTHS, shorter), shorter);
+		assertEquals(Season.AUTUMN, date.season());
+		assertEquals(10, date.day());
+		int[] longer = {50, 60, 70, 80};
+		long moved = SeasonCalendar.remap(position, LENGTHS, longer);
+		assertEquals(18, SeasonCalendar.at(moved, longer).day());
+		assertEquals(6000, moved % DAY);
+	}
+
+	@Test
 	void jumpKeepsTimeOfDay() {
 		long position = SeasonCalendar.jumpTo(5 * DAY, Season.WINTER, LENGTHS, 6000);
 		SeasonCalendar.SeasonDate date = SeasonCalendar.at(position, LENGTHS);

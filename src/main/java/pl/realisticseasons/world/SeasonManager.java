@@ -1,5 +1,7 @@
 package pl.realisticseasons.world;
 
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -37,7 +39,12 @@ public final class SeasonManager {
 					+ Math.floorMod(time, SeasonCalendar.TICKS_PER_DAY);
 			state.lastTimeOfDay = time;
 			state.markDirty();
+		} else if (state.lengths.size() == 4) {
+			// The config file may have changed since this world was last open.
+			int[] saved = state.lengths.stream().mapToInt(Integer::intValue).toArray();
+			state.position = SeasonCalendar.remap(state.position, saved, config.lengths());
 		}
+		remember(config.lengths());
 		lastSeason = date().season();
 		ticks = 0;
 		publish(overworld);
@@ -134,6 +141,36 @@ public final class SeasonManager {
 		state.weatherTicks = 0;
 		state.markDirty();
 		publish(overworld);
+		server.getPlayerManager().getPlayerList().forEach(SeasonManager::sync);
+	}
+
+	private static void remember(int[] lengths) {
+		state.lengths = List.of(lengths[0], lengths[1], lengths[2], lengths[3]);
+		state.markDirty();
+	}
+
+	/** Changes one season, or all of them when {@code only} is null, and saves the config. */
+	public static boolean setLength(MinecraftServer server, Season only, int days) {
+		int[] before = ConfigManager.get().lengths();
+		for (Season season : Season.values()) {
+			if (only == null || season == only) {
+				ConfigManager.get().setLength(season, days);
+			}
+		}
+		boolean saved = ConfigManager.save();
+		applyLengths(server, before);
+		return saved;
+	}
+
+	/** Keeps the current season and day when the lengths change under the calendar. */
+	public static void applyLengths(MinecraftServer server, int[] before) {
+		int[] after = ConfigManager.get().lengths();
+		if (state == null || Arrays.equals(before, after)) {
+			return;
+		}
+		state.position = SeasonCalendar.remap(state.position, before, after);
+		remember(after);
+		publish(server.getOverworld());
 		server.getPlayerManager().getPlayerList().forEach(SeasonManager::sync);
 	}
 

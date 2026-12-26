@@ -7,6 +7,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.Arrays;
 import java.util.Locale;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.command.CommandSource;
 import net.minecraft.server.command.CommandManager;
@@ -51,16 +52,59 @@ public final class SeasonsCommand {
 				.then(CommandManager.literal("info").executes(SeasonsCommand::info))
 				.then(set)
 				.then(weather)
+				.then(length())
 				.then(admin("skip").then(CommandManager.argument("days", IntegerArgumentType.integer(1, 3650)).executes(context -> {
 					int days = IntegerArgumentType.getInteger(context, "days");
 					SeasonManager.skipDays(context.getSource().getServer(), days);
 					return reply(context, Text.translatable("command.realisticseasons.skip", days));
 				})))
 				.then(admin("reload").executes(context -> {
+					int[] before = ConfigManager.get().lengths();
 					boolean ok = ConfigManager.load();
+					SeasonManager.applyLengths(context.getSource().getServer(), before);
 					return reply(context, Text.translatable(ok ? "command.realisticseasons.reload"
 							: "command.realisticseasons.reload_failed"));
 				})));
+	}
+
+	/** {@code /seasons length} shows the lengths, {@code length <season|all> <days>} changes them. */
+	private static LiteralArgumentBuilder<ServerCommandSource> length() {
+		LiteralArgumentBuilder<ServerCommandSource> length = CommandManager.literal("length")
+				.executes(SeasonsCommand::showLengths);
+		for (Season season : Season.values()) {
+			length.then(lengthTarget(season.key(), season));
+		}
+		length.then(lengthTarget("all", null));
+		return length;
+	}
+
+	private static LiteralArgumentBuilder<ServerCommandSource> lengthTarget(String name, Season only) {
+		return CommandManager.literal(name)
+				.requires(canConfigure())
+				.then(CommandManager.argument("days", IntegerArgumentType.integer(1, 1000)).executes(context -> {
+					int days = IntegerArgumentType.getInteger(context, "days");
+					if (!SeasonManager.setLength(context.getSource().getServer(), only, days)) {
+						context.getSource().sendError(Text.translatable("command.realisticseasons.length.not_saved"));
+					}
+					return showLengths(context);
+				}));
+	}
+
+	/** Operators, and in singleplayer also the owner of the world, with or without cheats. */
+	private static Predicate<ServerCommandSource> canConfigure() {
+		Predicate<ServerCommandSource> gamemaster =
+				CommandManager.requirePermissionLevel(CommandManager.GAMEMASTERS_CHECK);
+		return source -> {
+			ServerPlayerEntity player = source.getPlayer();
+			return gamemaster.test(source) || player != null && source.getServer().isSingleplayer()
+					&& source.getServer().isHost(player.getPlayerConfigEntry());
+		};
+	}
+
+	private static int showLengths(CommandContext<ServerCommandSource> context) {
+		int[] days = ConfigManager.get().lengths();
+		line(context.getSource(), Text.translatable("command.realisticseasons.length", days[0], days[1], days[2], days[3]));
+		return 1;
 	}
 
 	private static Stream<Weather> available() {

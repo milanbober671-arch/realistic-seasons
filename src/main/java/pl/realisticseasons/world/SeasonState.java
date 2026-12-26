@@ -16,6 +16,8 @@ import pl.realisticseasons.core.Weather;
 public class SeasonState extends PersistentState {
 	public long position = -1;
 	public long lastTimeOfDay;
+	/** Season lengths the position was counted with; empty in saves older than 2.2. */
+	public List<Integer> lengths = List.of();
 	public Weather weather = Weather.CLEAR;
 	public int weatherTicks;
 	public float wind = 0.2f;
@@ -35,7 +37,8 @@ public class SeasonState extends PersistentState {
 			Codec.FLOAT.fieldOf("windAngle").forGetter(s -> s.windAngle),
 			Codec.FLOAT.listOf().fieldOf("snowDepth").forGetter(s -> list(s.snowDepth)),
 			Codec.FLOAT.listOf().fieldOf("soilMoisture").forGetter(s -> list(s.soilMoisture)),
-			Codec.unboundedMap(Codec.STRING, Codec.FLOAT).fieldOf("bodyTemperature").forGetter(s -> s.bodyTemperature)
+			Codec.unboundedMap(Codec.STRING, Codec.FLOAT).fieldOf("bodyTemperature").forGetter(s -> s.bodyTemperature),
+			Codec.INT.listOf().optionalFieldOf("lengths", List.of()).forGetter(s -> s.lengths)
 	).apply(instance, SeasonState::load));
 
 	public static final PersistentStateType<SeasonState> TYPE =
@@ -50,7 +53,8 @@ public class SeasonState extends PersistentState {
 	}
 
 	private static SeasonState load(long position, long lastTimeOfDay, int weather, int weatherTicks, float wind,
-			float windAngle, List<Float> snow, List<Float> soil, Map<String, Float> bodies) {
+			float windAngle, List<Float> snow, List<Float> soil, Map<String, Float> bodies,
+			List<Integer> lengths) {
 		SeasonState state = new SeasonState();
 		state.position = position;
 		state.lastTimeOfDay = lastTimeOfDay;
@@ -63,6 +67,7 @@ public class SeasonState extends PersistentState {
 			if (i < soil.size()) state.soilMoisture[i] = soil.get(i);
 		}
 		state.bodyTemperature.putAll(bodies);
+		state.lengths = lengths;
 		return state;
 	}
 

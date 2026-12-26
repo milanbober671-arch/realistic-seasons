@@ -172,12 +172,15 @@ def server():
             expect(rcon.command("seasons weather snow"), "does not occur")
         expect(rcon.command("seasons skip 3"), "3")
         expect(rcon.command("seasons reload"), "reloaded")
+        expect(rcon.command("seasons length"), "autumn 30")
+        expect(rcon.command("seasons length autumn 10"), "autumn 10")
+        expect(rcon.command("seasons info"), "Autumn", "Day 4/10")
         stop_server(game, rcon)
 
         print("Restarting to check that the season was saved", flush=True)
         game = start_server("smoke-server-2.log")
         rcon = Rcon(PORT, PASSWORD)
-        expect(rcon.command("seasons info"), "Autumn", "Day 4/30")
+        expect(rcon.command("seasons info"), "Autumn", "Day 4/10")
         stop_server(game, rcon)
     except (AssertionError, OSError, RuntimeError) as error:
         game.fail(str(error))

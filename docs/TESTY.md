@@ -4,7 +4,7 @@
 
 | Zadanie | Sprawdza |
 |---|---|
-| build | kompilację i 15 testów logiki (sezony, licznik, własne długości, temperatura, pogoda, śnieg, uprawy, kolory, konfiguracja) |
+| build | kompilację i 16 testów logiki (sezony, licznik, własne długości, temperatura, pogoda, śnieg, uprawy, kolory, konfiguracja) |
 | server-test | start serwera z modem, komendy `/seasons`, rodzaje pogody, zmianę sezonów i zapis po restarcie |
 | client-test | start gry, mixiny klienta przy ładowaniu, brakujące modele i tekstury |
 

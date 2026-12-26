@@ -2,7 +2,7 @@
 
 ## Pory roku
 
-- Domyślnie 30 dni każda; długości w konfiguracji.
+- Domyślnie 30 dni każda; długości zmienisz w grze (przycisk „Pory roku” w menu pauzy, `/seasons length`) lub w konfiguracji.
 - Stan (dzień, pogoda, wiatr, śnieg, wilgotność, temperatury ciał) zapisuje się w danych świata.
 - Kalendarz idzie razem z zegarem świata: sen przyspiesza, cofnięcie czasu nie cofa pory roku.
 - Temperatura zmienia się płynnie przez cały rok, z cyklem dzień/noc i spadkiem z wysokością.

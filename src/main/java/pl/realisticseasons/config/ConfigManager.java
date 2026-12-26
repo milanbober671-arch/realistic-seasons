@@ -31,12 +31,28 @@ public final class ConfigManager {
 					config = loaded == null ? new SeasonConfig() : loaded.sanitize();
 				}
 			}
-			Files.createDirectories(path.getParent());
-			Files.writeString(path, GSON.toJson(config));
+			write(path);
 			return true;
 		} catch (IOException | RuntimeException e) {
 			RealisticSeasons.LOGGER.error("Could not load {}", path, e);
 			return false;
 		}
+	}
+
+	/** Writes settings changed in the game. */
+	public static boolean save() {
+		Path path = FabricLoader.getInstance().getConfigDir().resolve("realisticseasons.json");
+		try {
+			write(path);
+			return true;
+		} catch (IOException | RuntimeException e) {
+			RealisticSeasons.LOGGER.error("Could not save {}", path, e);
+			return false;
+		}
+	}
+
+	private static void write(Path path) throws IOException {
+		Files.createDirectories(path.getParent());
+		Files.writeString(path, GSON.toJson(config));
 	}
 }

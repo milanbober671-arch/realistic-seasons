@@ -9,15 +9,21 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.block.Blocks;
+import net.minecraft.client.gui.screen.GameMenuScreen;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.BlockRenderLayer;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 import pl.realisticseasons.RealisticSeasons;
 import pl.realisticseasons.client.effect.AmbientEffects;
 import pl.realisticseasons.client.effect.AmbientSounds;
 import pl.realisticseasons.client.effect.Footprints;
 import pl.realisticseasons.client.hud.HudConfigScreen;
+import pl.realisticseasons.client.hud.SeasonLengthScreen;
 import pl.realisticseasons.client.hud.SeasonHud;
 import pl.realisticseasons.client.particle.ButterflyParticle;
 import pl.realisticseasons.client.particle.FallingLeafParticle;
@@ -65,6 +71,14 @@ public class RealisticSeasonsClient implements ClientModInitializer {
 				AmbientEffects.tick(client);
 				AmbientSounds.tick(client);
 				Footprints.tick(client);
+			}
+		});
+
+		// A button in the pause menu, for those who do not use the keys.
+		ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+			if (screen instanceof GameMenuScreen && client.world != null) {
+				Screens.getButtons(screen).add(ButtonWidget.builder(Text.translatable("screen.realisticseasons.open"),
+						button -> client.setScreen(new SeasonLengthScreen(screen))).dimensions(4, 4, 100, 20).build());
 			}
 		});
 

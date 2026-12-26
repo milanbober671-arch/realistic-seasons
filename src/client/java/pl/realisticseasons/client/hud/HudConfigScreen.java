@@ -26,6 +26,10 @@ public class HudConfigScreen extends Screen {
 	@Override
 	protected void init() {
 		ClientConfig config = ClientConfig.get();
+		addDrawableChild(ButtonWidget.builder(Text.translatable("screen.realisticseasons.lengths"), b -> {
+			ClientConfig.save();
+			client.setScreen(new SeasonLengthScreen(this));
+		}).dimensions(width / 2 - 100, 8, 200, 20).build());
 		int x = width / 2 - 155;
 		int y = height - 76;
 		button(x, y, "hud", onOff(config.hudEnabled), () -> config.hudEnabled = !config.hudEnabled);

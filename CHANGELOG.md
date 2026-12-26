@@ -1,5 +1,13 @@
 # Lista zmian
 
+## 2.2.0
+
+- Nowe: długość każdej pory roku ustawiasz w grze. Przycisk **Pory roku** w menu pauzy (Esc) albo klawisz `J` i „Długość pór roku”.
+- Nowe: komendy `/seasons length` oraz `/seasons length <spring|summer|autumn|winter|all> <dni>`.
+- Zmiana długości zachowuje bieżącą porę roku i dzień.
+- Ustawienia może zmieniać operator, a w grze jednoosobowej także właściciel świata bez włączonych komend.
+- Serwer i wszyscy gracze muszą mieć tę samą wersję moda.
+
 ## 2.1.0
 
 - Naprawione: zimą deszcz nie pada już razem ze śniegiem. O rodzaju opadu decyduje pora roku i pogoda, a nie biom: zimą pada śnieg (lub sam marznący deszcz), w pozostałych porach roku deszcz.
